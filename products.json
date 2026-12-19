@@ -2,112 +2,123 @@
   {
     "id": "A1",
     "categoria": "Entrada",
-    "nombre": "Correcci?n y ajuste de archivo gr?fico",
+    "nombre": "Corrección y ajuste de archivo gráfico",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Ajuste de archivos existentes (texto, medidas, exportaci?n). Alcance y revisiones definidos.",
-    "activo": true
+    "descripcion": "Ajuste de archivos existentes (texto, medidas, exportación). Alcance y revisiones definidos.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A2",
     "categoria": "Entrada",
-    "nombre": "Adaptaci?n de pieza para redes sociales",
+    "nombre": "Adaptación de pieza para redes sociales",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Adaptaci?n de una pieza a formatos definidos para redes sociales. Entregables y revisiones acotados.",
-    "activo": true
+    "descripcion": "Adaptación de una pieza a formatos definidos para redes sociales. Entregables y revisiones acotados.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A3",
     "categoria": "Entrada",
-    "nombre": "Dise?o de pieza ?nica",
+    "nombre": "Diseño de pieza única",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
     "descripcion": "Tarjeta, volante sencillo o anuncio de una sola pieza. Incluye alcance definido y revisiones limitadas.",
-    "activo": true
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A4",
     "categoria": "Entrada",
-    "nombre": "Actualizaci?n de men? o lista de precios",
+    "nombre": "Actualización de menú o lista de precios",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Actualizaci?n de precios, horarios, datos o promociones en dise?o existente.",
-    "activo": true
+    "descripcion": "Actualización de precios, horarios, datos o promociones en diseño existente.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A5",
     "categoria": "Entrada",
-    "nombre": "Formato comercial b?sico",
+    "nombre": "Formato comercial básico",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Cotizaci?n, orden de servicio, hoja membretada o formulario b?sico.",
-    "activo": true
+    "descripcion": "Cotización, orden de servicio, hoja membretada o formulario básico.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A6",
     "categoria": "Entrada",
-    "nombre": "Preprensa / archivo listo para impresi?n",
+    "nombre": "Preprensa / archivo listo para impresión",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Revisi?n t?cnica, sangrados, resoluci?n y preparaci?n de archivo final para producci?n.",
-    "activo": true
+    "descripcion": "Revisión técnica, sangrados, resolución y preparación de archivo final para producción.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A7",
     "categoria": "Entrada",
-    "nombre": "Diagramaci?n breve",
+    "nombre": "Diagramación breve",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Diagramaci?n de documento, informe o presentaci?n breve con alcance definido.",
-    "activo": true
+    "descripcion": "Diagramación de documento, informe o presentación breve con alcance definido.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "A8",
     "categoria": "Entrada",
-    "nombre": "Vectorizaci?n / reconstrucci?n de gr?fico",
+    "nombre": "Vectorización / reconstrucción de gráfico",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Vectorizaci?n o reconstrucci?n cuando el original y derechos de uso lo permitan.",
-    "activo": true
+    "descripcion": "Vectorización o reconstrucción cuando el original y derechos de uso lo permitan.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "B1",
     "categoria": "Recurrente",
-    "nombre": "Paquete mensual de piezas gr?ficas",
+    "nombre": "Paquete mensual de piezas gráficas",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Paquete mensual con calendario y l?mite de entregables. Pago anticipado; urgencias/impresi?n aparte.",
-    "activo": true
+    "descripcion": "Paquete mensual con calendario y límite de entregables. Pago anticipado; urgencias/impresión aparte.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "C1",
     "categoria": "Proyecto",
-    "nombre": "Paquete A ? Identidad Esencial",
+    "nombre": "Paquete A — Identidad Esencial",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Diagn?stico breve, logotipo/ajuste de identidad y archivos finales seg?n alcance acordado.",
-    "activo": true
+    "descripcion": "Diagnóstico breve, logotipo/ajuste de identidad y archivos finales según alcance acordado.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "C2",
     "categoria": "Proyecto",
-    "nombre": "Paquete B ? Negocio Visible",
+    "nombre": "Paquete B — Negocio Visible",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Pieza principal + adaptaci?n (volante/men?/lona). Producci?n f?sica cotizada aparte.",
-    "activo": true
+    "descripcion": "Pieza principal + adaptación (volante/menú/lona). Producción física cotizada aparte.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "C3",
@@ -116,27 +127,30 @@
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Sitio informativo/p?gina de servicios/cat?logo responsive. Alcance y funcionalidades por cotizaci?n.",
-    "activo": true
+    "descripcion": "Sitio informativo/página de servicios/catálogo responsive. Alcance y funcionalidades por cotización.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "D1",
     "categoria": "Especializado",
-    "nombre": "Paquete D ? Publicaci?n Editorial 1Bx",
+    "nombre": "Paquete D — Publicación Editorial 1Bx",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Proyecto por etapas: evaluaci?n, estructura, maquetaci?n, correcciones, preprensa y producci?n.",
-    "activo": true
+    "descripcion": "Proyecto por etapas: evaluación, estructura, maquetación, correcciones, preprensa y producción.",
+    "activo": true,
+    "image_path": null
   },
   {
     "id": "D2",
     "categoria": "Especializado",
-    "nombre": "Empaque / etiqueta / desarrollo gr?fico",
+    "nombre": "Empaque / etiqueta / desarrollo gráfico",
     "precio": 0,
     "moneda": "MXN",
     "cotizacion": true,
-    "descripcion": "Dise?o aplicado a producto (etiqueta, empaque, faja). Prototipo/fabricaci?n sujetos a proveedor.",
-    "activo": true
+    "descripcion": "Diseño aplicado a producto (etiqueta, empaque, faja). Prototipo/fabricación sujetos a proveedor.",
+    "activo": true,
+    "image_path": null
   }
 ]

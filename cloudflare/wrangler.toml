@@ -2,6 +2,6 @@
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "public"
 
-# Configura estos valores en Cloudflare Dashboard o con wrangler:
-# SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ADMIN_PASSWORD
-# (no los pongas en este archivo)
+# Configura estos valores en Cloudflare Dashboard (no en este archivo):
+# SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY, BOT_API_KEY
+# El login del panel usa Supabase Auth; ya no existe ADMIN_PASSWORD.

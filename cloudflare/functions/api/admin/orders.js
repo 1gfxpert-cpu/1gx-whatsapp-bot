@@ -1,4 +1,4 @@
-import { json, requireAdmin, supabaseFetch } from '../_utils.js';
+import { cors, json, requireAdmin, supabaseFetch } from '../_utils.js';
 
 const ALLOWED_STATUS = ['pendiente_confirmacion', 'confirmado', 'rechazado'];
 
@@ -21,20 +21,12 @@ function fromRow(row) {
   };
 }
 
-function cors() {
-  return {
-    'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'content-type,authorization',
-    'access-control-allow-methods': 'GET,PATCH,DELETE,OPTIONS',
-  };
-}
-
 export async function onRequestOptions() {
-  return new Response(null, { headers: cors() });
+  return cors();
 }
 
 export async function onRequestGet({ request, env }) {
-  if (!requireAdmin(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (!(await requireAdmin(request, env))) return json({ error: 'unauthorized' }, 401);
   const url = new URL(request.url);
   let path = 'orders?select=*&order=created_at.desc&limit=500';
   const status = url.searchParams.get('status');
@@ -46,7 +38,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPatch({ request, env }) {
-  if (!requireAdmin(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (!(await requireAdmin(request, env))) return json({ error: 'unauthorized' }, 401);
   const url = new URL(request.url);
   const id = url.searchParams.get('id');
   if (!id) return json({ error: 'id required' }, 400);
@@ -70,10 +62,12 @@ export async function onRequestPatch({ request, env }) {
 }
 
 export async function onRequestDelete({ request, env }) {
-  if (!requireAdmin(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (!(await requireAdmin(request, env))) return json({ error: 'unauthorized' }, 401);
   const url = new URL(request.url);
   const id = url.searchParams.get('id');
   if (!id) return json({ error: 'id required' }, 400);
-  const res = await supabaseFetch(env, `orders?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+  const res = await supabaseFetch(env, `orders?id=eq.${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
   return json({ ok: res.ok }, res.ok ? 200 : 500);
 }

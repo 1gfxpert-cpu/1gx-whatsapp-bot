@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>1Gx Bot - Productos</title>
+  <title>1Gx — Catálogo del Bot</title>
   <style>
     body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;background:#f6f7fb;color:#111}
-    h1{margin:0 0 8px} .muted{color:#555;margin-bottom:16px}
+    h1{margin:0 0 6px} h3{margin:0 0 10px} .muted{color:#555;margin-bottom:16px;font-size:14px}
     .card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin-bottom:16px}
     label{display:block;font-size:13px;margin:8px 0 4px;color:#333}
     input,textarea,select{width:100%;padding:8px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}
     textarea{min-height:70px}
     .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
     button{padding:9px 14px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer}
     button.secondary{background:#666} button.danger{background:#b22}
     table{width:100%;border-collapse:collapse;background:#fff}
@@ -20,23 +20,34 @@
     th{background:#fafafa}
     .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eee;font-size:12px}
     #status{margin-left:8px;font-size:13px;color:#444}
+    img.thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;background:#eee}
     @media (max-width:900px){.row{grid-template-columns:1fr 1fr}}
     @media (max-width:600px){.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <h1>1Gx — Catálogo del Bot</h1>
-  <div class="muted">Editor de productos (Cloudflare + Supabase). El bot lee <code>/api/products</code>.</div>
+  <div class="muted">Login con Supabase Auth · productos en Supabase · el bot lee <code>/api/products</code></div>
 
-  <div class="card">
+  <div class="card" id="loginCard">
+    <h3>Acceso de administrador</h3>
     <div class="row">
-      <div><label>Admin password</label><input id="pass" type="password" placeholder="ADMIN_PASSWORD" /></div>
-      <div style="align-self:end"><button onclick="loadProducts()">Cargar productos</button><span id="status"></span></div>
+      <div><label>Correo</label><input id="email" type="email" placeholder="tu@correo.com" /></div>
+      <div><label>Contraseña</label><input id="password" type="password" placeholder="Contraseña Supabase" /></div>
+      <div style="align-self:end"><button onclick="login()">Entrar</button></div>
     </div>
   </div>
 
-  <div class="card">
-    <h3 style="margin-top:0">Producto</h3>
+  <div class="card" id="userCard" style="display:none">
+    <div class="actions" style="margin:0">
+      <span id="userEmail" class="pill"></span>
+      <button class="secondary" onclick="logout()">Salir</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div class="card" id="editorCard" style="display:none">
+    <h3>Producto</h3>
     <input id="editing" type="hidden" />
     <div class="row">
       <div><label>ID</label><input id="id" placeholder="A1" /></div>
@@ -47,77 +58,132 @@
     <div class="row">
       <div><label>Moneda</label><input id="moneda" value="MXN" /></div>
       <div><label>Orden</label><input id="orden" type="number" value="100" /></div>
-      <div><label>Activo</label>
-        <select id="activo"><option value="true">Sí</option><option value="false">No</option></select>
-      </div>
-      <div><label>Cotización</label>
-        <select id="cotizacion"><option value="true">Sí</option><option value="false">No (precio fijo)</option></select>
-      </div>
+      <div><label>Activo</label><select id="activo"><option value="true">Sí</option><option value="false">No</option></select></div>
+      <div><label>Cotización</label><select id="cotizacion"><option value="true">Sí</option><option value="false">No (precio fijo)</option></select></div>
     </div>
     <label>Descripción</label>
     <textarea id="descripcion" placeholder="Descripción corta que verá el cliente en WhatsApp"></textarea>
+    <label>Imagen del producto (Storage)</label>
+    <input id="image" type="file" accept="image/jpeg,image/png,image/webp" />
     <div class="actions">
       <button onclick="saveProduct()">Guardar</button>
       <button class="secondary" onclick="clearForm()">Nuevo / Limpiar</button>
     </div>
   </div>
 
-  <div class="card">
-    <h3 style="margin-top:0">Productos</h3>
+  <div class="card" id="listCard" style="display:none">
+    <h3>Productos <span class="muted" style="display:inline">(se actualizan solos)</span></h3>
     <div style="overflow:auto">
       <table>
-        <thead><tr><th>ID</th><th>Categoría</th><th>Nombre</th><th>Precio</th><th>Activo</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Img</th><th>ID</th><th>Categoría</th><th>Nombre</th><th>Precio</th><th>Activo</th><th>Acciones</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
   </div>
 
-  <div class="card">
-    <h3 style="margin-top:0">Pedidos</h3>
-    <div class="row">
-      <div><label>Estado</label>
-        <select id="orderFilter">
-          <option value="">Todos</option>
-          <option value="pendiente_confirmacion">Pendientes de confirmación</option>
-          <option value="confirmado">Confirmados</option>
-          <option value="rechazado">Rechazados</option>
-        </select>
-      </div>
-      <div style="align-self:end"><button onclick="loadOrdersAdmin()">Cargar pedidos</button><span id="orderStatus" class="muted"></span></div>
-    </div>
-    <div style="overflow:auto;margin-top:12px">
-      <table>
-        <thead><tr><th>Folio</th><th>Cliente</th><th>Producto</th><th>Total</th><th>Entrega</th><th>Estado</th><th>Acciones</th></tr></thead>
-        <tbody id="orderRows"></tbody>
-      </table>
-    </div>
-  </div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-<script>
 const $ = (id) => document.getElementById(id);
-const status = (m) => $('status').textContent = m ? ' ' + m : '';
-const auth = () => ({ 'Authorization': 'Bearer ' + $('pass').value, 'Content-Type': 'application/json' });
+const status = (m) => { $('status').textContent = m ? ' ' + m : ''; };
+let supabase = null;
+let accessToken = '';
+let bucket = 'product-images';
+
+const cfgRes = await fetch('/api/config');
+const cfg = await cfgRes.json();
+if (cfg.supabaseUrl && cfg.publishableKey) {
+  supabase = createClient(cfg.supabaseUrl, cfg.publishableKey);
+  bucket = cfg.storageBucket || bucket;
+} else {
+  status('Faltan SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY en Cloudflare');
+}
+
+async function login(){
+  if(!supabase) return;
+  status('Entrando...');
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value,
+  });
+  if(error){ status(error.message); return; }
+  accessToken = data.session.access_token;
+  showUser(data.user.email);
+  await loadProducts();
+  subscribeRealtime();
+}
+
+async function logout(){
+  if(supabase) await supabase.auth.signOut();
+  accessToken = '';
+  $('userCard').style.display='none';
+  $('editorCard').style.display='none';
+  $('listCard').style.display='none';
+  $('loginCard').style.display='block';
+}
+
+function showUser(email){
+  $('userEmail').textContent = email || 'admin';
+  $('loginCard').style.display='none';
+  $('userCard').style.display='block';
+  $('editorCard').style.display='block';
+  $('listCard').style.display='block';
+}
+
+async function refreshToken(){
+  if(!supabase) return;
+  const { data } = await supabase.auth.getSession();
+  const session = data?.session;
+  if(session){
+    accessToken = session.access_token;
+    showUser(session.user.email);
+  }
+}
+await refreshToken();
+if(accessToken){ await loadProducts(); subscribeRealtime(); }
+
+function headers(){
+  return { 'Content-Type':'application/json', Authorization:'Bearer ' + accessToken };
+}
 
 function clearForm(){
-  ['editing','id','categoria','nombre','descripcion'].forEach(k=>$(k).value='');
-  $('precio').value=0; $('moneda').value='MXN'; $('orden').value=100; $('activo').value='true'; $('cotizacion').value='true';
+  ['editing','id','categoria','nombre','descripcion','image'].forEach(k=>$(k).value='');
+  $('precio').value=0; $('moneda').value='MXN'; $('orden').value=100;
+  $('activo').value='true'; $('cotizacion').value='true';
 }
+
 function fillForm(p){
-  $('editing').value=p.id; $('id').value=p.id||''; $('categoria').value=p.categoria||''; $('nombre').value=p.nombre||'';
-  $('precio').value=p.precio||0; $('moneda').value=p.moneda||'MXN'; $('orden').value=p.orden??100;
-  $('activo').value=String(p.activo!==false); $('cotizacion').value=String(!!p.cotizacion || !Number(p.precio));
-  $('descripcion').value=p.descripcion||''; window.scrollTo({top:0,behavior:'smooth'});
+  $('editing').value=p.id; $('id').value=p.id||''; $('categoria').value=p.categoria||'';
+  $('nombre').value=p.nombre||''; $('precio').value=p.precio||0;
+  $('moneda').value=p.moneda||'MXN'; $('orden').value=p.orden??100;
+  $('activo').value=String(p.activo!==false);
+  $('cotizacion').value=String(!!p.cotizacion || !Number(p.precio));
+  $('descripcion').value=p.descripcion||'';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 async function loadProducts(){
   status('Cargando...');
-  const res = await fetch('/api/admin/products', { headers: auth() });
+  const res = await fetch('/api/admin/products', { headers: headers() });
   const data = await res.json();
   if(!res.ok){ status('Error: ' + (data.error||res.status)); return; }
   const rows = $('rows'); rows.innerHTML='';
   data.forEach(p=>{
+    const price = (!Number(p.precio) || p.cotizacion)
+      ? 'Cotización'
+      : '$'+Number(p.precio).toLocaleString('es-MX')+' '+(p.moneda||'MXN');
+    const img = p.image_path
+      ? supabase.storage.from(bucket).getPublicUrl(p.image_path).data.publicUrl
+      : '';
     const tr=document.createElement('tr');
-    const price = (!Number(p.precio) || p.cotizacion) ? 'Cotización' : ('$'+Number(p.precio).toLocaleString('es-MX')+' '+(p.moneda||'MXN'));
-    tr.innerHTML = `<td><b>${esc(p.id)}</b></td><td>${esc(p.categoria||'')}</td><td>${esc(p.nombre||'')}<div class="muted" style="font-size:12px">${esc(p.descripcion||'')}</div></td><td>${price}</td><td>${p.activo===false?'<span class="pill">No</span>':'<span class="pill">Sí</span>'}</td><td></td>`;
+    tr.innerHTML = `
+      <td>${img ? `<img class="thumb" src="${esc(img)}" alt="">` : ''}</td>
+      <td><b>${esc(p.id)}</b></td>
+      <td>${esc(p.categoria||'')}</td>
+      <td>${esc(p.nombre||'')}<div class="muted" style="font-size:12px">${esc(p.descripcion||'')}</div></td>
+      <td>${price}</td>
+      <td>${p.activo===false?'<span class="pill">No</span>':'<span class="pill">Sí</span>'}</td>
+      <td></td>`;
     const actions = tr.querySelector('td:last-child');
     const e=document.createElement('button'); e.textContent='Editar'; e.className='secondary'; e.onclick=()=>fillForm(p);
     const d=document.createElement('button'); d.textContent='Borrar'; d.className='danger'; d.style.marginLeft='6px'; d.onclick=()=>delProduct(p.id);
@@ -125,76 +191,68 @@ async function loadProducts(){
   });
   status(data.length + ' productos');
 }
+
+function subscribeRealtime(){
+  if(!supabase) return;
+  supabase.channel('1gx-catalog')
+    .on('postgres_changes', { event:'*', schema:'public', table:'products' }, () => loadProducts())
+    .subscribe();
+}
+
+async function uploadImage(id, file){
+  if(!file || !supabase) return null;
+  const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'') || 'img';
+  const path = `${id}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage.from(bucket).upload(path, file, {
+    upsert: true,
+    contentType: file.type,
+  });
+  if(error){ status('Imagen: ' + error.message); return null; }
+  return path;
+}
+
 async function saveProduct(){
+  const id = $('id').value.trim();
+  const nombre = $('nombre').value.trim();
+  if(!id || !nombre){ status('ID y nombre son requeridos'); return; }
+  status('Guardando...');
+
+  let imagePath = null;
+  const file = $('image').files[0];
+  if(file) imagePath = await uploadImage(id, file);
+
   const body = {
-    id: $('id').value.trim(),
+    id,
     categoria: $('categoria').value.trim(),
-    nombre: $('nombre').value.trim(),
+    nombre,
     precio: Number($('precio').value||0),
     moneda: $('moneda').value.trim()||'MXN',
     orden: Number($('orden').value||100),
     activo: $('activo').value === 'true',
     cotizacion: $('cotizacion').value === 'true',
     descripcion: $('descripcion').value.trim(),
-    updated_at: new Date().toISOString()
+    updated_at: new Date().toISOString(),
+    ...(imagePath ? { image_path: imagePath } : {}),
   };
-  if(!body.id || !body.nombre){ status('ID y nombre son requeridos'); return; }
   const editing = $('editing').value.trim();
   const method = editing ? 'PUT' : 'POST';
-  status('Guardando...');
-  const res = await fetch('/api/admin/products', { method, headers: auth(), body: JSON.stringify(body) });
+  const res = await fetch('/api/admin/products', { method, headers: headers(), body: JSON.stringify(body) });
   const data = await res.json();
   if(!res.ok){ status('Error: ' + JSON.stringify(data)); return; }
   clearForm(); await loadProducts(); status('Guardado');
 }
+
 async function delProduct(id){
   if(!confirm('¿Borrar producto '+id+'?')) return;
   status('Borrando...');
-  const res = await fetch('/api/admin/products?id='+encodeURIComponent(id), { method:'DELETE', headers: auth() });
+  const res = await fetch('/api/admin/products?id='+encodeURIComponent(id), { method:'DELETE', headers: headers() });
   if(!res.ok){ const d=await res.json(); status('Error: '+JSON.stringify(d)); return; }
   await loadProducts(); status('Borrado');
 }
-const orderMsg = (m) => $('orderStatus').textContent = m ? ' ' + m : '';
-async function loadOrdersAdmin(){
-  const filter = $('orderFilter').value;
-  const q = filter ? '?status=' + encodeURIComponent(filter) : '';
-  orderMsg('Cargando...');
-  const res = await fetch('/api/admin/orders' + q, { headers: auth() });
-  const data = await res.json();
-  if(!res.ok){ orderMsg('Error: ' + (data.error || res.status)); return; }
-  const tbody = $('orderRows'); tbody.innerHTML='';
-  if(!data.length){ const tr=document.createElement('tr'); tr.innerHTML='<td colspan="7" class="muted">Sin pedidos</td>'; tbody.appendChild(tr); }
-  data.forEach(o=>{
-    const tr=document.createElement('tr');
-    const total = Number(o.total) > 0 ? '$'+Number(o.total).toLocaleString('es-MX')+' '+(o.currency||'MXN') : 'Cotización';
-    const fecha = String(o.createdAt||'').slice(0,16).replace('T',' ');
-    tr.innerHTML = `<td><b>${esc(o.id)}</b><div class="muted" style="font-size:12px">${esc(fecha)}</div></td><td>${esc(o.name||'')}<div class="muted" style="font-size:12px">${esc(o.customerChat||o.customerNumber||'')}</div></td><td>${esc(o.productName||'')}<div class="muted" style="font-size:12px">x${Number(o.qty)||0}${o.notes?' · '+esc(o.notes):''}</div></td><td>${total}</td><td>${esc(o.delivery||'')}</td><td><span class="pill">${esc(o.status||'')}</span></td><td></td>`;
-    const actions = tr.querySelector('td:last-child');
-    if(o.status === 'pendiente_confirmacion'){
-      const c=document.createElement('button'); c.textContent='Confirmar'; c.onclick=()=>setOrderStatus(o.id,'confirmado');
-      const r=document.createElement('button'); r.textContent='Rechazar'; r.className='secondary'; r.style.marginLeft='6px'; r.onclick=()=>setOrderStatus(o.id,'rechazado');
-      actions.append(c,r);
-    }
-    const d=document.createElement('button'); d.textContent='Borrar'; d.className='danger'; d.style.marginLeft='6px'; d.onclick=()=>delOrder(o.id);
-    actions.append(d); tbody.appendChild(tr);
-  });
-  orderMsg(data.length + ' pedidos');
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
-async function setOrderStatus(id, statusValue){
-  orderMsg('Actualizando...');
-  const res = await fetch('/api/admin/orders?id='+encodeURIComponent(id), { method:'PATCH', headers: auth(), body: JSON.stringify({status: statusValue}) });
-  const data = await res.json();
-  if(!res.ok){ orderMsg('Error: ' + JSON.stringify(data)); return; }
-  await loadOrdersAdmin();
-}
-async function delOrder(id){
-  if(!confirm('¿Borrar pedido '+id+'?')) return;
-  orderMsg('Borrando...');
-  const res = await fetch('/api/admin/orders?id='+encodeURIComponent(id), { method:'DELETE', headers: auth() });
-  if(!res.ok){ const d=await res.json(); orderMsg('Error: '+JSON.stringify(d)); return; }
-  await loadOrdersAdmin();
-}
-function esc(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 </script>
 </body>
 </html>

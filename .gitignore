@@ -3,3 +3,10 @@ node_modules/
 .wwebjs_cache/
 .DS_Store
 npm-debug.log*
+
+.env
+.env.*
+!.env.example
+
+# Clon viejo/ajeno que apareció dentro del repo; no se sube.
+1Gx/
