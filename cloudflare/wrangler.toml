@@ -1,0 +1,7 @@
+﻿name = "1gx-bot-admin"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "public"
+
+# Configura estos valores en Cloudflare Dashboard o con wrangler:
+# SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ADMIN_PASSWORD
+# (no los pongas en este archivo)

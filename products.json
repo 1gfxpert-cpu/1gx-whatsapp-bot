@@ -1,0 +1,142 @@
+[
+  {
+    "id": "A1",
+    "categoria": "Entrada",
+    "nombre": "Correcci?n y ajuste de archivo gr?fico",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Ajuste de archivos existentes (texto, medidas, exportaci?n). Alcance y revisiones definidos.",
+    "activo": true
+  },
+  {
+    "id": "A2",
+    "categoria": "Entrada",
+    "nombre": "Adaptaci?n de pieza para redes sociales",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Adaptaci?n de una pieza a formatos definidos para redes sociales. Entregables y revisiones acotados.",
+    "activo": true
+  },
+  {
+    "id": "A3",
+    "categoria": "Entrada",
+    "nombre": "Dise?o de pieza ?nica",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Tarjeta, volante sencillo o anuncio de una sola pieza. Incluye alcance definido y revisiones limitadas.",
+    "activo": true
+  },
+  {
+    "id": "A4",
+    "categoria": "Entrada",
+    "nombre": "Actualizaci?n de men? o lista de precios",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Actualizaci?n de precios, horarios, datos o promociones en dise?o existente.",
+    "activo": true
+  },
+  {
+    "id": "A5",
+    "categoria": "Entrada",
+    "nombre": "Formato comercial b?sico",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Cotizaci?n, orden de servicio, hoja membretada o formulario b?sico.",
+    "activo": true
+  },
+  {
+    "id": "A6",
+    "categoria": "Entrada",
+    "nombre": "Preprensa / archivo listo para impresi?n",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Revisi?n t?cnica, sangrados, resoluci?n y preparaci?n de archivo final para producci?n.",
+    "activo": true
+  },
+  {
+    "id": "A7",
+    "categoria": "Entrada",
+    "nombre": "Diagramaci?n breve",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Diagramaci?n de documento, informe o presentaci?n breve con alcance definido.",
+    "activo": true
+  },
+  {
+    "id": "A8",
+    "categoria": "Entrada",
+    "nombre": "Vectorizaci?n / reconstrucci?n de gr?fico",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Vectorizaci?n o reconstrucci?n cuando el original y derechos de uso lo permitan.",
+    "activo": true
+  },
+  {
+    "id": "B1",
+    "categoria": "Recurrente",
+    "nombre": "Paquete mensual de piezas gr?ficas",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Paquete mensual con calendario y l?mite de entregables. Pago anticipado; urgencias/impresi?n aparte.",
+    "activo": true
+  },
+  {
+    "id": "C1",
+    "categoria": "Proyecto",
+    "nombre": "Paquete A ? Identidad Esencial",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Diagn?stico breve, logotipo/ajuste de identidad y archivos finales seg?n alcance acordado.",
+    "activo": true
+  },
+  {
+    "id": "C2",
+    "categoria": "Proyecto",
+    "nombre": "Paquete B ? Negocio Visible",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Pieza principal + adaptaci?n (volante/men?/lona). Producci?n f?sica cotizada aparte.",
+    "activo": true
+  },
+  {
+    "id": "C3",
+    "categoria": "Proyecto",
+    "nombre": "Sitio web informativo",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Sitio informativo/p?gina de servicios/cat?logo responsive. Alcance y funcionalidades por cotizaci?n.",
+    "activo": true
+  },
+  {
+    "id": "D1",
+    "categoria": "Especializado",
+    "nombre": "Paquete D ? Publicaci?n Editorial 1Bx",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Proyecto por etapas: evaluaci?n, estructura, maquetaci?n, correcciones, preprensa y producci?n.",
+    "activo": true
+  },
+  {
+    "id": "D2",
+    "categoria": "Especializado",
+    "nombre": "Empaque / etiqueta / desarrollo gr?fico",
+    "precio": 0,
+    "moneda": "MXN",
+    "cotizacion": true,
+    "descripcion": "Dise?o aplicado a producto (etiqueta, empaque, faja). Prototipo/fabricaci?n sujetos a proveedor.",
+    "activo": true
+  }
+]

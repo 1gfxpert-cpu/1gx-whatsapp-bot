@@ -1,0 +1,16 @@
+{
+  "name": "1gx-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Bot de WhatsApp para 1Gx",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}
